@@ -1,6 +1,3 @@
-expectedMessage types for SOAP/JMS in detail
---------------------------------------------
-
 ### {path: 'path.to.element', equals: operator - see section Operators}
 
 Example:
