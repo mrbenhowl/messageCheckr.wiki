@@ -1,3 +1,5 @@
+Where references below are made to sections (e.g. see section Operators) these can all be found on the [README](https://github.com/mrbenhowl/messageCheckr)
+
 ### {path: 'path.to.element', equals: operator - see section Operators}
 
 Example:
