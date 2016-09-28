@@ -459,15 +459,17 @@ Example:
 
 # Repeating groups of elements (where position cannot be guaranteed)
 
-### {repeatingGroupHasElements: {
-            path: 'path to element containing repeating group', 
-            repeater: 'repeating group name'}, 
+```json
+{repeatingGroupHasElements: {
+            path: 'path to element containing repeating group',
+            repeater: 'repeating group name'},
             elements: [
               { path: 'element name', equals: operator - see section Operators },
               { path: 'element name', equals: operator - see section Operators },
             ]
           }
        }
+```
 
 Example:
 
