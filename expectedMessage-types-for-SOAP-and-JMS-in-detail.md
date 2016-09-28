@@ -458,3 +458,31 @@ Example:
     ];
 
 # Repeating groups of elements (where position cannot be guaranteed)
+
+### {repeatingGroupHasElements: {
+            path: 'path to element containing repeating group', 
+            repeater: 'repeating group name'}, 
+            elements: [
+              { path: 'element name', equals: operator - see section Operators },
+              { path: 'element name', equals: operator - see section Operators },
+            ]
+          }
+       }
+
+Example:
+
+    <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+    <testRootElement xmlns="http://www.testing.com/integration/event">
+      <elementOne>
+        <thingContainingRepeatingGroups>
+            <RepeatingGroup>
+                <fieldOneOfRepeatingGroup>10001</fieldOneOfRepeatingGroup>
+                <fieldTwoOfRepeatingGroup>hello</fieldTwoOfRepeatingGroup>
+            </RepeatingGroup>
+            <RepeatingGroup>
+                <fieldOneOfRepeatingGroup>10002</fieldOneOfRepeatingGroup>
+                <fieldTwoOfRepeatingGroup>goodbye</fieldTwoOfRepeatingGroup>
+            </RepeatingGroup>
+         </thingContainingRepeatingGroups>
+       </elementOne>
+    </testRootElement>
