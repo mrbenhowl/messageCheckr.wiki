@@ -486,3 +486,16 @@ Example:
          </thingContainingRepeatingGroups>
        </elementOne>
     </testRootElement>
+
+    var expectedMessage = [
+        {
+          repeatingGroupHasElements: {
+            path: 'testRootElement.elementOne.thingContainingRepeatingGroups',
+            repeater: 'RepeatingGroup',
+            elements: [
+              { path: 'fieldOneOfRepeatingGroup', equals: 10002 },
+              { path: 'fieldTwoOfRepeatingGroup', equals: 'goodbye' }
+            ]
+          }
+        }
+      ];
