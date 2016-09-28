@@ -1,5 +1,7 @@
 Where references below are made to sections (e.g. see section Operators) these can all be found on the [README](https://github.com/mrbenhowl/messageCheckr)
 
+# Element by name
+
 ### {path: 'path.to.element', equals: operator - see section Operators}
 
 Example:
@@ -147,6 +149,8 @@ Example:
         {path: 'testRootElement.elementTwo', pathShouldNotExist: true}
     ];
 
+# Element by position
+
 ### {parentPath: 'path to parent of child element', element: 'element name', elementPosition: integer > 0, equals: operator - see section Operators}
 
 Example:
@@ -267,6 +271,8 @@ Example:
     var expectedMessage = [
         {parentPath: 'testRootElement', element: 'elementOne', elementPosition: 3, attribute: 'attribute1', contains: 2345}
     ];
+
+# Repeating groups of elements (where position is known)
 
 ### {repeatingGroup: {path: 'path to element containing repeating group', repeater: 'repeating group name', number: integer - occurrence}, path: 'element name', equals: operator - see section Operators}
 
@@ -450,3 +456,5 @@ Example:
     var expectedMessage = [
         {repeatingGroup: {path: 'testRootElement.elementOne.thingContainingRepeatingGroups', repeater: 'RepeatingGroup', number: 1}, path: 'fieldTwoOfRepeatingGroup', pathShouldNotExist: true}
     ];
+
+# Repeating groups of elements (where position cannot be guaranteed)
