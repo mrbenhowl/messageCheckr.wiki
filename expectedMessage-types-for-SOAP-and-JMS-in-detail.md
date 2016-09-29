@@ -2,7 +2,9 @@ Where references below are made to sections (e.g. see section Operators) these c
 
 # Element by name
 
-### {path: 'path.to.element', equals: operator - see section Operators}
+```javascript
+1. {path: 'path.to.element', equals: operator - see section Operators}
+```
 
 Example:
 
@@ -19,7 +21,12 @@ Example:
         {path: 'testRootElement.elementOne', equals: /^hel/}
     ];
 
-### {path: 'path.to.element', equals: /regex containing utc-timezone or local-timezone/, dateFormat: 'see section Date Format'}
+
+***
+
+```javascript
+2. {path: 'path.to.element', equals: /regex containing utc-timezone or local-timezone/, dateFormat: 'see section Date Format'}
+```
 
 Example (local timezone):
 
@@ -50,7 +57,11 @@ Example (UTC time):
 
 The `dateFormat` uses [Moment.js](http://momentjs.com/docs/) tokens (more on this under Date Format).
 
-### {path: 'path.to.element', contains: 'string' or integer}
+***
+
+```javascript
+3. {path: 'path.to.element', contains: 'string' or integer}
+```
 
 Example:
 
@@ -67,7 +78,11 @@ Example:
         {path: 'testRootElement.elementOne', contains: 3}
     ];
 
-### {path: 'path.to.element', attribute: 'attribute name', equals: operator - see section Operators}
+***
+
+```javascript
+4. {path: 'path.to.element', attribute: 'attribute name', equals: operator - see section Operators}
+```
 
 Example:
 
@@ -88,7 +103,11 @@ Example:
         {path: 'testRootElement.elementOne', attribute: 'attribute1', equals: '123456'}
     ];
 
-### {path: 'path.to.element', attribute: 'attribute name', equals: /regex containing utc-timezone or local-timezone/, dateFormat: 'see section Date Format'}
+***
+
+```javascript
+5. {path: 'path.to.element', attribute: 'attribute name', equals: /regex containing utc-timezone or local-timezone/, dateFormat: 'see section Date Format'}
+```
 
 Example (local timezone):
 
@@ -119,7 +138,11 @@ Example (UTC time):
 
 The `dateFormat` uses [Moment.js](http://momentjs.com/docs/) tokens (more on this under Date Format).
 
-### {path: 'path.to.element', attribute: 'attribute name', contains: 'string' or integer}
+***
+
+```javascript
+6. {path: 'path.to.element', attribute: 'attribute name', contains: 'string' or integer}
+```
 
 Example:
 
@@ -136,7 +159,11 @@ Example:
         {path: 'testRootElement.elementOne', attribute: 'attribute2', contains: 34}
     ];
 
-### {path: 'path.to.element', pathShouldNotExist: true}
+***
+
+```javascript
+7. {path: 'path.to.element', pathShouldNotExist: true}
+```
 
 Example:
 
@@ -151,7 +178,9 @@ Example:
 
 # Element by position
 
-### {parentPath: 'path to parent of child element', element: 'element name', elementPosition: integer > 0, equals: operator - see section Operators}
+```javascript
+1. {parentPath: 'path to parent of child element', element: 'element name', elementPosition: integer > 0, equals: operator - see section Operators}
+```
 
 Example:
 
@@ -181,7 +210,11 @@ Example:
         {parentPath: 'testRootElement.anotherElement', element: 'elementOne', elementPosition: 3,  equals: 'me'}
     ];
 
-### {parentPath: 'path to parent of child element', element: 'element name', elementPosition: integer > 0, equals: /regex containing utc-timezone or local-timezone/, dateFormat: 'see section Date Format'}
+***
+
+```javascript
+2. {parentPath: 'path to parent of child element', element: 'element name', elementPosition: integer > 0, equals: /regex containing utc-timezone or local-timezone/, dateFormat: 'see section Date Format'}
+```
 
 Example:
 
@@ -202,7 +235,11 @@ Example:
 
 The `dateFormat` uses [Moment.js](http://momentjs.com/docs/) tokens (more on this under Date Format).
 
-### {parentPath: 'path to parent of child element', element: 'element name', elementPosition: integer > 0, contains: 'string' or integer}
+***
+
+```javascript
+3. {parentPath: 'path to parent of child element', element: 'element name', elementPosition: integer > 0, contains: 'string' or integer}
+```
 
 Example:
 
@@ -219,7 +256,11 @@ Example:
         {parentPath: 'testRootElement', element: 'elementTwo', elementPosition: 4,  contains: 'be'}
     ];
 
-### {parentPath: 'path to parent of child element', element: 'element name', elementPosition: integer > 0, attribute: 'attribute name', equals: operator - see section Operators}
+***
+
+```javascript
+4. {parentPath: 'path to parent of child element', element: 'element name', elementPosition: integer > 0, attribute: 'attribute name', equals: operator - see section Operators}
+```
 
 Example:
 
@@ -235,7 +276,11 @@ Example:
         {parentPath: 'testRootElement', element: 'elementOne', elementPosition: 3, attribute: 'attribute1', equals: 12345}
     ];
 
-### {parentPath: 'path to parent of child element', element: 'element name', elementPosition: integer > 0, attribute: 'attribute name', equals: /regex containing utc-timezone or local-timezone/, dateFormat: 'see section Date Format'}
+***
+
+```javascript
+5. {parentPath: 'path to parent of child element', element: 'element name', elementPosition: integer > 0, attribute: 'attribute name', equals: /regex containing utc-timezone or local-timezone/, dateFormat: 'see section Date Format'}
+```
 
 Example:
 
@@ -256,7 +301,11 @@ Example:
 
 The `dateFormat` uses [Moment.js](http://momentjs.com/docs/) tokens (more on this under Date Format).
 
-### {parentPath: 'path to parent of child element', element: 'element name', elementPosition: integer > 0, attribute: 'attribute name', contains: 'string' or integer}
+***
+
+```javascript
+6. {parentPath: 'path to parent of child element', element: 'element name', elementPosition: integer > 0, attribute: 'attribute name', contains: 'string' or integer}
+```
 
 Example:
 
@@ -274,7 +323,9 @@ Example:
 
 # Repeating groups of elements (where position is known)
 
-### {repeatingGroup: {path: 'path to element containing repeating group', repeater: 'repeating group name', number: integer - occurrence}, path: 'element name', equals: operator - see section Operators}
+```javascript
+1. {repeatingGroup: {path: 'path to element containing repeating group', repeater: 'repeating group name', number: integer - occurrence}, path: 'element name', equals: operator - see section Operators}
+```
 
 Example:
 
@@ -301,8 +352,11 @@ Example:
        {repeatingGroup: {path: 'testRootElement.elementOne.thingContainingRepeatingGroups', repeater: 'RepeatingGroup', number: 2}, path: 'fieldTwoOfRepeatingGroup', equals: '{alpha}'}
     ];
 
+***
 
-### {repeatingGroup: {path: 'path to element containing repeating group', repeater: 'repeating group name', number: integer - occurrence}, path: 'element name', equals: /regex containing utc-timezone or local-timezone/, dateFormat: 'see section Date Format'}**
+```javascript
+2. {repeatingGroup: {path: 'path to element containing repeating group', repeater: 'repeating group name', number: integer - occurrence}, path: 'element name', equals: /regex containing utc-timezone or local-timezone/, dateFormat: 'see section Date Format'}**
+```
 
 Example:
 
@@ -329,7 +383,11 @@ Example:
 
     // local-timezone and utc-timezone will be translated to the local date and utc date respectively in the format specified in the dateFormat attributes.
 
-### {repeatingGroup: {path: 'path to element containing repeating group', repeater: 'repeating group name', number: integer - occurrence}, path: 'element name', contains: 'string' or integer}
+***
+
+```javascript
+3. {repeatingGroup: {path: 'path to element containing repeating group', repeater: 'repeating group name', number: integer - occurrence}, path: 'element name', contains: 'string' or integer}
+```
 
 Example:
 
@@ -352,8 +410,11 @@ Example:
        {repeatingGroup: {path: 'testRootElement.elementOne.thingContainingRepeatingGroups', repeater: 'RepeatingGroup', number: 2}, path: 'fieldOneOfRepeatingGroup', equals: 'howl'},
     ];
 
+***
 
-### {repeatingGroup: {path: 'path to element containing repeating group', repeater: 'repeating group name', number: integer - occurrence}, path: 'element name', attribute: 'attribute name', equals: operator - see section Operators}
+```javascript
+4. {repeatingGroup: {path: 'path to element containing repeating group', repeater: 'repeating group name', number: integer - occurrence}, path: 'element name', attribute: 'attribute name', equals: operator - see section Operators}
+```
 
 Example:
 
@@ -380,7 +441,11 @@ Example:
        {repeatingGroup: {path: 'testRootElement.elementOne.thingContainingRepeatingGroups', repeater: 'RepeatingGroup', number: 2}, path: 'fieldTwoOfRepeatingGroup', attribute: 'attribute2', equals: 'coffee'}
     ];
 
-### {repeatingGroup: {path: 'path to element containing repeating group', repeater: 'repeating group name', number: integer - occurrence}, path: 'element name', attribute: 'attribute name', equals: /regex containing utc-timezone or local-timezone/, dateFormat: 'see section Date Format'}
+***
+
+```javascript
+5. {repeatingGroup: {path: 'path to element containing repeating group', repeater: 'repeating group name', number: integer - occurrence}, path: 'element name', attribute: 'attribute name', equals: /regex containing utc-timezone or local-timezone/, dateFormat: 'see section Date Format'}
+```
 
 Example:
 
@@ -407,7 +472,11 @@ Example:
 
     // local-timezone and utc-timezone will be translated to the local date and utc date respectively in the format specified in the dateFormat attributes.
     
-### {repeatingGroup: {path: 'path to element containing repeating group', repeater: 'repeating group name', number: integer - occurrence}, path: 'element name', attribute: 'attribute name', contains: 'string' or integer}
+***
+
+```javascript
+6. {repeatingGroup: {path: 'path to element containing repeating group', repeater: 'repeating group name', number: integer - occurrence}, path: 'element name', attribute: 'attribute name', contains: 'string' or integer}
+```
 
 Example:
 
@@ -434,8 +503,11 @@ Example:
        {repeatingGroup: {path: 'testRootElement.elementOne.thingContainingRepeatingGroups', repeater: 'RepeatingGroup', number: 2}, path: 'fieldTwoOfRepeatingGroup', attribute: 'attribute2', contains: 2}
     ];
 
+***
 
-### {repeatingGroup: {path: 'path to element containing repeating group', repeater: 'repeating group name', number: integer - occurrence}, path: 'element name', pathShouldNotExist: true}
+```javascript
+7. {repeatingGroup: {path: 'path to element containing repeating group', repeater: 'repeating group name', number: integer - occurrence}, path: 'element name', pathShouldNotExist: true}
+```
 
 Example:
 
@@ -460,7 +532,7 @@ Example:
 # Repeating groups of elements (where position cannot be guaranteed)
 
 ```javascript
-{ repeatingGroupHasElements: {
+1. { repeatingGroupHasElements: {
             path: 'path to element containing repeating group',
             repeater: 'repeating group name'},
             elements: [
@@ -501,3 +573,5 @@ Example:
           }
         }
       ];
+
+***
