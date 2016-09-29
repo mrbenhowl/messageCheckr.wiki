@@ -575,3 +575,46 @@ Example:
       ];
 
 ***
+
+```javascript
+2. {repeatingGroupHasElements: {
+            path: 'path to element containing repeating group', 
+            repeater: 'repeating group name'}, 
+            elements: [
+              { path: 'element name', equals: /regex containing utc-timezone or local-timezone/, dateFormat: 'see section Date Format'},
+              { path: 'element name', equals: /regex containing utc-timezone or local-timezone/, dateFormat: 'see section Date Format'}
+            ]
+          }
+       }
+```
+
+Example:
+
+    <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+    <testRootElement xmlns="http://www.testing.com/integration/event">
+        <elementOne>
+          <thingContainingRepeatingGroups>
+            <RepeatingGroup>
+              <fieldOneOfRepeatingGroup>` + currentLocalDate + `T18:39:00.896+11:00</fieldOneOfRepeatingGroup>
+              <fieldTwoOfRepeatingGroup>` + currentLocalDate + `T18:39:00.896+11:01</fieldTwoOfRepeatingGroup>
+            </RepeatingGroup>
+            <RepeatingGroup>
+              <fieldOneOfRepeatingGroup>T18:39:00.896+11:00 ` + currentUtcDate + `</fieldOneOfRepeatingGroup>
+              <fieldTwoOfRepeatingGroup>T18:39:00.896+11:01 ` + currentUtcDate + `</fieldTwoOfRepeatingGroup>
+            </RepeatingGroup>
+          </thingContainingRepeatingGroups>
+        </elementOne>
+    </testRootElement>
+
+    var expectedMessage = [
+        {
+          repeatingGroupHasElements: {
+            path: 'testRootElement.elementOne.thingContainingRepeatingGroups',
+            repeater: 'RepeatingGroup',
+            elements: [
+              { path: 'fieldOneOfRepeatingGroup', equals: /T\d\d:\d\d:\d\d\.\d\d\d\+\d\d:\d\d utc-timezone/, dateFormat: 'DD-MM-YYYY' },
+              { path: 'fieldTwoOfRepeatingGroup', equals: /T\d\d:\d\d:\d\d\.\d\d\d\+\d\d:\d\d utc-timezone/, dateFormat: 'DD-MM-YYYY' }
+            ]
+          }
+        }
+     ];
