@@ -618,3 +618,49 @@ Example:
           }
         }
      ];
+
+
+***
+
+```javascript
+3. {repeatingGroupHasElements: {
+            path: 'path to element containing repeating group', 
+            repeater: 'repeating group name'}, 
+            elements: [
+              { path: 'element name', contains: 'string' or integer},
+              { path: 'element name', contains: 'string' or integer}
+            ]
+          }
+       }
+```
+
+Example:
+
+    <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+        <testRootElement xmlns="http://www.testing.com/integration/event">
+          <elementOne>
+            <thingContainingRepeatingGroups>
+              <RepeatingGroup>
+                <fieldOneOfRepeatingGroup>10001</fieldOneOfRepeatingGroup>
+                <fieldTwoOfRepeatingGroup>hello mr howl</fieldTwoOfRepeatingGroup>
+              </RepeatingGroup>
+              <RepeatingGroup>
+                <fieldOneOfRepeatingGroup>goodbye mr howl</fieldOneOfRepeatingGroup>
+                <fieldTwoOfRepeatingGroup>10002</fieldTwoOfRepeatingGroup>
+              </RepeatingGroup>
+            </thingContainingRepeatingGroups>
+          </elementOne>
+        </testRootElement>
+
+    var expectedMessage = [
+        {
+          repeatingGroupHasElements: {
+            path: 'testRootElement.elementOne.thingContainingRepeatingGroups',
+            repeater: 'RepeatingGroup',
+            elements: [
+              { path: 'fieldOneOfRepeatingGroup', contains: 'goodbye mr' },
+              { path: 'fieldTwoOfRepeatingGroup', contains: 2 }
+            ]
+          }
+        }
+      ];
